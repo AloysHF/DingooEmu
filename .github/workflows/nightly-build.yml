@@ -350,6 +350,70 @@ jobs:
           path: dingoo-emu-webos-libretro.tar.gz
           retention-days: 7
 
+  build-armhf:
+    name: Build (Linux armhf)
+    runs-on: ubuntu-latest
+    env:
+      RUST_TARGET: armv7-unknown-linux-gnueabihf
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ env.RUST_TARGET }}
+
+      - name: Install ARM cross toolchain
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-linux-gnueabihf
+
+      - name: Cache Rust artifacts
+        uses: swatinem/rust-cache@v2
+        with:
+          key: nightly-armhf
+
+      - name: Build libretro core
+        env:
+          CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER: arm-linux-gnueabihf-gcc
+          CC_armv7_unknown_linux_gnueabihf: arm-linux-gnueabihf-gcc
+          AR_armv7_unknown_linux_gnueabihf: arm-linux-gnueabihf-ar
+        run: cargo build -p dingooemu-libretro --release --target "$RUST_TARGET"
+
+      - name: Verify ELF binary
+        shell: bash
+        run: |
+          arm-linux-gnueabihf-readelf -h target/$RUST_TARGET/release/libdingooemu.so
+          arm-linux-gnueabihf-readelf -d target/$RUST_TARGET/release/libdingooemu.so
+          # Hard-float ABI marker; absent from soft-float (gnueabi) builds.
+          arm-linux-gnueabihf-readelf -A target/$RUST_TARGET/release/libdingooemu.so | grep -i Tag_ABI_VFP_args
+
+      - name: Stage libretro core (armhf)
+        shell: bash
+        run: |
+          out="libretro/dingoo-emu-linux-armhf"
+          mkdir -p "$out"
+          cp target/$RUST_TARGET/release/libdingooemu.so "$out/dingooemu_libretro.so"
+          cp crates/dingooemu-libretro/dingooemu_libretro.info "$out/"
+          ls -laR "$out"
+
+      - name: Package libretro
+        shell: bash
+        run: |
+          cd libretro
+          tar czf ../dingoo-emu-linux-armhf-libretro.tar.gz dingoo-emu-linux-armhf
+          cd ..
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dingoo-emu-linux-armhf
+          path: dingoo-emu-linux-armhf-libretro.tar.gz
+          retention-days: 7
+
   build-emulatorjs:
     name: Build EmulatorJS core
     runs-on: ubuntu-latest
@@ -402,7 +466,7 @@ jobs:
 
   release:
     name: Publish Nightly Release
-    needs: [build, build-android, build-ios, build-webos, build-emulatorjs]
+    needs: [build, build-android, build-ios, build-webos, build-armhf, build-emulatorjs]
     runs-on: ubuntu-latest
     steps:
       - name: Compute version metadata
@@ -446,8 +510,8 @@ jobs:
 
           - Built: $DATETIME
           - Commit: [\`$SHORT_SHA\`](https://github.com/$REPO/commit/${{ github.sha }})
-          - Platforms: Windows x86_64/i686, macOS x86_64/aarch64, Linux x86_64/aarch64/i686
-            (the 32-bit i686 builds are libretro cores only, no standalone binary)
+          - Platforms: Windows x86_64/i686, macOS x86_64/aarch64, Linux x86_64/aarch64/i686/armhf
+            (the 32-bit i686/armhf builds are libretro cores only, no standalone binary)
           - Includes the standalone emulator and the libretro core (\`*-libretro.*\`) for RetroArch
           - Android libretro core (\`dingoo-emu-android-libretro.tar.gz\`) with arm64-v8a, armeabi-v7a, x86 and x86_64 ABIs
           - iOS libretro core (\`dingoo-emu-ios-libretro.tar.gz\`) for real devices (arm64) and simulators
