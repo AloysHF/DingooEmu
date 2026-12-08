@@ -747,7 +747,9 @@ impl Default for CoreOptions {
             diagnostics_enabled: false,
             unknown_instruction_policy: UnknownInstructionPolicy::Skip,
             orientation: ScreenOrientation::Landscape,
-            jit_enabled: true,
+            // The Switch builds cannot run generated code (no executable
+            // memory for the JIT), so they keep the interpreter.
+            jit_enabled: !cfg!(feature = "interpreter-only"),
         }
     }
 }
@@ -784,6 +786,7 @@ fn core_option_variables() -> Vec<RetroVariable> {
         },
     ];
     #[cfg(all(
+        not(feature = "interpreter-only"),
         target_pointer_width = "64",
         any(target_arch = "aarch64", target_arch = "x86_64"),
         any(
@@ -876,7 +879,7 @@ fn read_core_options(mut get: impl FnMut(&CStr) -> Option<String>) -> CoreOption
         };
     }
     if let Some(engine) = get(c"dingooemu_cpu_engine") {
-        options.jit_enabled = engine != "interpreter";
+        options.jit_enabled = engine != "interpreter" && !cfg!(feature = "interpreter-only");
     }
     options
 }

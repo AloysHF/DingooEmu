@@ -16,6 +16,14 @@ name = "dingooemu"
 # the wasm frontend; native builds keep producing the cdylib.
 crate-type = ["cdylib", "staticlib"]
 
+[features]
+# Nintendo Switch 1: glibc functions std needs, on top of libnx (src/newlib.rs).
+# Switch 2 (libounce) needs none: its build image links the same shims.
+libnx = ["interpreter-only"]
+# The Switch builds (libnx, and the libounce job in .gitlab-ci.yml): the
+# interpreter only, as they have no executable memory for the JIT.
+interpreter-only = []
+
 [dependencies]
 log.workspace = true
 
