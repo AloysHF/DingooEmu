@@ -6,6 +6,8 @@
 
 #[cfg(feature = "libnx")]
 mod newlib;
+// Used by newlib.rs, and tested on the host
+#[cfg_attr(not(feature = "libnx"), allow(dead_code))]
 mod switch_dirent;
 #[cfg(all(
     feature = "libnx",
