@@ -48,6 +48,8 @@ into RetroArch's `cores/` directory.
 | macOS | x86_64, Apple silicon | Core Downloader or release archive |
 | Android | arm64-v8a, armeabi-v7a, x86, x86_64 | See the Android guide |
 | iOS | arm64 devices, Apple silicon simulator | See the iOS guide |
+| Switch 1 | aarch64 (libnx) | [Switch Libretro Core](Switch-Libretro-Core.md) |
+| Switch 2 | aarch64 (libounce) | [Switch Libretro Core](Switch-Libretro-Core.md) |
 
 ## Mobile Platforms
 
