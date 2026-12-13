@@ -12,7 +12,7 @@ supported frontend features, and controls.
 
 1. Open RetroArch.
 2. Go to **Main Menu > Online Updater > Core Downloader**.
-3. Select **Dingoo A320 / Gemei A330 (DingooEmu)**.
+3. Select **Dingoo Digital - Dingoo A320 / Gemei - Gemei A330 (DingooEmu)**.
 
 ### Manual Installation
 
@@ -61,7 +61,7 @@ platform-specific installation requirements:
 
 ## Loading Games
 
-1. Open RetroArch and select **Load Core > Dingoo A320 / Gemei A330 (DingooEmu)**.
+1. Open RetroArch and select **Load Core > Dingoo Digital - Dingoo A320 / Gemei - Gemei A330 (DingooEmu)**.
 2. Select **Load Content**.
 3. Choose an `.app`, `.cc`, `.c2s`, or `.c3s` file.
 
