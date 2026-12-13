@@ -74,7 +74,7 @@ installation, keyboard controls, screenshot mode, and all command-line options.
 
 <!-- TODO: Publish DingooEmu in the official RetroArch Core Downloader index. -->
 
-Install **Dingoo A320 / Gemei A330 (DingooEmu)** from RetroArch's Core
+Install **Dingoo Digital - Dingoo A320 / Gemei - Gemei A330 (DingooEmu)** from RetroArch's Core
 Downloader, or install the release files manually, then load an `.app`, `.cc`,
 `.c2s`, or `.c3s` file through
 **Load Content**.
