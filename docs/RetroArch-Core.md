@@ -50,6 +50,7 @@ into RetroArch's `cores/` directory.
 | iOS | arm64 devices, Apple silicon simulator | See the iOS guide |
 | Switch 1 | aarch64 (libnx) | [Switch Libretro Core](Switch-Libretro-Core.md) |
 | Switch 2 | aarch64 (libounce) | [Switch Libretro Core](Switch-Libretro-Core.md) |
+| PS Vita | armv7 | [PS Vita Libretro Core](PSV-Libretro-Core.md) |
 
 ## Mobile Platforms
 
