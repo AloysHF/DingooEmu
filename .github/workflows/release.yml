@@ -759,6 +759,16 @@ jobs:
         with:
           path: artifacts
 
+      - name: Flatten artifacts
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          find artifacts -type f \( \
+            -name '*.tar.gz' -o \
+            -name '*.zip' \
+          \) -exec cp {} release-assets/ \;
+          ls -la release-assets
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
@@ -818,6 +828,6 @@ jobs:
             - `dingoo-emu-emulatorjs.zip` contains `cores/dingooemu-wasm.data`,
               `cores/dingooemu-legacy-wasm.data` and `cores/reports/dingooemu.json`,
               ready to drop into EmulatorJS's `data/` directory.
-          files: artifacts/**/*
+          files: release-assets/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
