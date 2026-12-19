@@ -680,7 +680,7 @@ checksum = "0c87e182de0887fd5361989c677c4e8f5000cd9491d6d563161a8f3a5519fc7f"
 
 [[package]]
 name = "dingooemu"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -694,7 +694,7 @@ dependencies = [
 
 [[package]]
 name = "dingooemu-core"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "anyhow",
  "bincode",
@@ -717,7 +717,7 @@ dependencies = [
 
 [[package]]
 name = "dingooemu-libretro"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "dingooemu-core",
  "log",
