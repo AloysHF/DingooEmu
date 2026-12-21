@@ -93,12 +93,13 @@ content type and the core receives an unknown path.
 
 ### Content
 
-Dingoo A320 `.app` and Gemei A330 `.cc`, `.c2s` and `.c3s` games are
+Dingoo A320 and Gemei X760+ `.app` and Gemei A330 `.cc`, `.c2m`, `.c2s` and
+`.c3s` games are
 self-contained CCDL files, so the browser player accepts a single file — no
 ZIP packaging is required. The core loads it through `retro_load_game` with
 `need_fullpath = true`, which is why the file must be written into the wasm
 filesystem rather than passed as a memory buffer. See
-[Game-File-Formats.md](Game-File-Formats.md) for the container layouts and
+[Architecture.md](Architecture.md) for the container layouts and
 [Game-Compatibility.md](Game-Compatibility.md) for tested titles.
 
 Game data is copyrighted and is neither distributed with this repository nor

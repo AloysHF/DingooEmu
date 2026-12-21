@@ -8,6 +8,8 @@ pub enum ContentFormat {
     App,
     /// Gemei A330 firmware 1.0 native content.
     Cc,
+    /// Gemei A330 CC-family content using the `.c2m` container suffix.
+    C2m,
     /// Gemei A330 2D native content used by later firmware.
     C2s,
     /// Gemei A330 3D native content used by later firmware.
@@ -22,6 +24,8 @@ impl ContentFormat {
             Some(Self::App)
         } else if extension.eq_ignore_ascii_case("cc") {
             Some(Self::Cc)
+        } else if extension.eq_ignore_ascii_case("c2m") {
+            Some(Self::C2m)
         } else if extension.eq_ignore_ascii_case("c2s") {
             Some(Self::C2s)
         } else if extension.eq_ignore_ascii_case("c3s") {
@@ -35,6 +39,7 @@ impl ContentFormat {
         match self {
             Self::App => "app",
             Self::Cc => "cc",
+            Self::C2m => "c2m",
             Self::C2s => "c2s",
             Self::C3s => "c3s",
         }
@@ -94,7 +99,10 @@ impl ContentFormat {
         matches!(
             (self, target),
             (Self::App, TargetDevice::DingooA320)
-                | (Self::Cc | Self::C2s | Self::C3s, TargetDevice::GemeiA330(_))
+                | (
+                    Self::Cc | Self::C2m | Self::C2s | Self::C3s,
+                    TargetDevice::GemeiA330(_),
+                )
         )
     }
 }
@@ -132,11 +140,11 @@ mod tests {
             ("game.Cc", ContentFormat::Cc),
             ("game.c2S", ContentFormat::C2s),
             ("game.C3S", ContentFormat::C3s),
+            ("game.C2M", ContentFormat::C2m),
         ];
         for (path, expected) in cases {
             assert_eq!(ContentFormat::from_path(Path::new(path)), Some(expected));
         }
-        assert_eq!(ContentFormat::from_path(Path::new("game.c2m")), None);
         assert_eq!(ContentFormat::from_path(Path::new("game.sim")), None);
     }
 
@@ -144,7 +152,12 @@ mod tests {
     fn validates_content_categories_against_detected_targets() {
         assert!(ContentFormat::App.supports_target(TargetDevice::DingooA320));
         assert!(!ContentFormat::App.supports_target(TargetDevice::GemeiA330(ArmProfile::Retail)));
-        for format in [ContentFormat::Cc, ContentFormat::C2s, ContentFormat::C3s] {
+        for format in [
+            ContentFormat::Cc,
+            ContentFormat::C2m,
+            ContentFormat::C2s,
+            ContentFormat::C3s,
+        ] {
             assert!(format.supports_target(TargetDevice::GemeiA330(ArmProfile::Retail)));
             assert!(!format.supports_target(TargetDevice::DingooA320));
         }

@@ -18,8 +18,8 @@ CCDL bytes ──────> PackageImage ──> TargetDevice┘          │
 
 Loading proceeds in this order:
 
-1. The case-insensitive extension is classified as `app`, `cc`, `c2s`, or
-   `c3s`. This produces a `ContentFormat`, which describes the distribution
+1. The case-insensitive extension is classified as `app`, `cc`, `c2m`, `c2s`,
+   or `c3s`. This produces a `ContentFormat`, which describes the distribution
    category visible to users and frontends.
 2. `PackageImage` validates the CCDL chunks, payload bounds, entry point, and
    RAWD metadata.
@@ -27,12 +27,12 @@ Loading proceeds in this order:
    select the retail or homebrew ARM ABI profile; supported high-address MIPS
    packages select A320.
 4. `ContentFormat::supports_target` rejects incompatible pairs. An `app`
-   package must target A320, while `cc`, `c2s`, and `c3s` packages must target
-   A330.
+   package must target A320, while `cc`, `c2m`, `c2s`, and `c3s` packages must
+   target A330.
 5. The `Emulator` facade selects `a320::runtime::Runtime` or
    `a330::runtime::Runtime` from `TargetDevice`.
 
-Consequently, changing a suffix cannot change the guest CPU. The three A330
+Consequently, changing a suffix cannot change the guest CPU. The A330
 extensions retain their firmware/category meaning, but all use the A330
 ARM32/Thumb runtime after metadata validation.
 

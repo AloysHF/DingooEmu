@@ -118,7 +118,7 @@ pub extern "C" fn retro_get_system_info(info: *mut RetroSystemInfo) {
 
     info.library_name = c"DingooEmu".as_ptr();
     info.library_version = concat!(env!("CARGO_PKG_VERSION"), "\0").as_ptr() as *const c_char;
-    info.valid_extensions = c"app|cc|c2s|c3s".as_ptr();
+    info.valid_extensions = c"app|cc|c2m|c2s|c3s".as_ptr();
     info.need_fullpath = true;
     info.block_extract = false;
 }
@@ -208,7 +208,7 @@ pub extern "C" fn retro_load_game(info: *const RetroGameInfo) -> bool {
             Err(error) => {
                 crate::diagnostics::finish(None);
                 fail(&format!(
-                    "DingooEmu: failed to load this content.\n{error}\n\nSupported content: .app for the Dingoo A320; .cc, .c2s and .c3s for the Gemei A330."
+                    "DingooEmu: failed to load this content.\n{error}\n\nSupported content: .app for the Dingoo A320 and Gemei X760+; .cc, .c2m, .c2s and .c3s for the Gemei A330."
                 ))
             }
         }
@@ -1171,7 +1171,7 @@ mod tests {
         let extensions = unsafe { CStr::from_ptr(info.valid_extensions) };
         let version = unsafe { CStr::from_ptr(info.library_version) };
 
-        assert_eq!(extensions.to_str().unwrap(), "app|cc|c2s|c3s");
+        assert_eq!(extensions.to_str().unwrap(), "app|cc|c2m|c2s|c3s");
         assert_eq!(version.to_str().unwrap(), env!("CARGO_PKG_VERSION"));
         assert!(info.need_fullpath);
     }

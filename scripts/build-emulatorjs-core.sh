@@ -121,8 +121,8 @@ cp "$WASM_DATA" "$LEGACY_DATA" "$OUT_DIR/cores/"
 
 cat > "$OUT_DIR/core.json" <<EOF
 {
-  "name": "Dingoo A320 / Gemei A330",
-  "extensions": ["app", "cc", "c2s", "c3s"],
+  "name": "Dingoo A320 / Gemei X760+ / Gemei A330",
+  "extensions": ["app", "cc", "c2m", "c2s", "c3s"],
   "options": {
     "defaultWebGL2": true
   },
@@ -192,8 +192,8 @@ data/
 <script src="data/loader.js"></script>
 ```
 
-The core accepts self-contained Dingoo A320 `.app` games and Gemei A330
-`.cc`, `.c2s` and `.c3s` games.
+The core accepts self-contained Dingoo A320 and Gemei X760+ `.app` games and
+Gemei A330 `.cc`, `.c2m`, `.c2s` and `.c3s` games.
 EOF
 
 ZIP="$OUT_DIR/../dingoo-emu-emulatorjs.zip"

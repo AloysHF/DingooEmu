@@ -61,8 +61,8 @@
   var translations = {
     zh: {
       // meta
-      'meta-title': 'DingooEmu — 丁果 A320 与歌美 A330 模拟器',
-      'meta-desc': '用 Rust 编写的丁果 A320 与歌美 A330 模拟器，支持 APP、CC、C2S、C3S 和 MIPS32、ARM32/Thumb 双架构',
+      'meta-title': 'DingooEmu — 丁果 A320、歌美 X760+ 与歌美 A330 模拟器',
+      'meta-desc': '用 Rust 编写的丁果 A320、歌美 X760+ 与歌美 A330 模拟器，支持 APP、CC、C2M、C2S、C3S 和 MIPS32、ARM32/Thumb 双架构',
       // nav
       'nav-features': '核心特性',
       'nav-games': '游戏库',
@@ -71,24 +71,24 @@
       'nav-quickstart': '快速开始',
       // hero
       'hero-subtitle': '重温经典掌机游戏',
-      'hero-desc': '用 Rust 编写的丁果 A320 与歌美 A330 模拟器，支持 MIPS32 和 ARM32/Thumb 原生软件',
+      'hero-desc': '用 Rust 编写的丁果 A320、歌美 X760+ 与歌美 A330 模拟器，支持 MIPS32 和 ARM32/Thumb 原生软件',
       'hero-play': '在线试玩',
       'hero-download': '下载',
       'hero-github': '查看源码',
       'hero-scroll': '向下滚动探索',
       // about
       'about-title': '支持的掌机与格式',
-      'about-p1': 'DingooEmu 支持丁果 A320 的 <strong>.app</strong> 原生软件，以及歌美 A330 的 <strong>.cc</strong>、<strong>.c2s</strong> 和 <strong>.c3s</strong> 原生软件。',
+      'about-p1': 'DingooEmu 支持丁果 A320 与歌美 X760+ 的 <strong>.app</strong> 原生软件，以及歌美 A330 的 <strong>.cc</strong>、<strong>.c2m</strong>、<strong>.c2s</strong> 和 <strong>.c3s</strong> 原生软件。',
       'about-p2': '加载器会验证容器、地址和架构，再选择彼此隔离的 MIPS32 或 ARM32/Thumb 运行时。',
       'about-doom': 'A330 的 DOOM 与 DOOM II 移植版已验证第一关操作、音效和游戏存档读写；背景音乐未启用，尚未验证全程通关。',
       'about-chip': '双 CPU 架构',
       'about-chip-sub': 'MIPS32 + ARM32/Thumb',
-      'about-game': '4 种 CCDL 格式',
-      'about-game-sub': 'APP / CC / C2S / C3S',
+      'about-game': '5 种 CCDL 格式',
+      'about-game-sub': 'APP / CC / C2M / C2S / C3S',
       'about-emu-sub': 'Rust 模拟器',
       // stats
       'stat-games': '支持游戏格式',
-      'stat-games-sub': 'APP / CC / C2S / C3S',
+      'stat-games-sub': 'APP / CC / C2M / C2S / C3S',
       'stat-opcodes': '来宾 CPU 架构',
       'stat-opcodes-sub': 'MIPS32 + ARM32/Thumb',
       'stat-platforms': '目标平台',
@@ -105,7 +105,7 @@
       'feat-dual-title': '双前端架构',
       'feat-dual-desc': '平台无关的核心引擎 + 独立的 Standalone 和 RetroArch 前端，共享 100% 模拟逻辑。',
       'feat-app-title': '多格式 CCDL 加载',
-      'feat-app-desc': '解析并验证 .app、.cc、.c2s 和 .c3s，自动选择匹配的设备运行时。',
+      'feat-app-desc': '解析并验证 .app、.cc、.c2m、.c2s 和 .c3s，自动选择匹配的设备运行时。',
       'feat-audio-title': 'PCM 音频',
       'feat-audio-desc': '支持来宾 PCM 格式转换、音量控制、重采样以及同步或异步前端输出。',
       'feat-retro-title': 'RetroArch 核心',
@@ -144,7 +144,7 @@
       'qs-build-2': '编译 Standalone',
       'qs-build-3': '或编译 RetroArch 核心',
       // footer
-      'footer-desc': '用 Rust 编写的丁果 A320 与歌美 A330 模拟器',
+      'footer-desc': '用 Rust 编写的丁果 A320、歌美 X760+ 与歌美 A330 模拟器',
       'footer-project': '项目',
       'footer-play': '在线试玩',
       'footer-contributing': '贡献指南',
@@ -157,8 +157,8 @@
     },
     en: {
       // meta
-      'meta-title': 'DingooEmu — Dingoo A320 and Gemei A330 Emulator',
-      'meta-desc': 'A Rust emulator for Dingoo A320 and Gemei A330 APP, CC, C2S, and C3S software with MIPS32 and ARM32/Thumb runtimes',
+      'meta-title': 'DingooEmu — Dingoo A320, Gemei X760+ and Gemei A330 Emulator',
+      'meta-desc': 'A Rust emulator for Dingoo A320, Gemei X760+ and Gemei A330 APP, CC, C2M, C2S, and C3S software with MIPS32 and ARM32/Thumb runtimes',
       // nav
       'nav-features': 'Features',
       'nav-games': 'Games',
@@ -167,24 +167,24 @@
       'nav-quickstart': 'Quick Start',
       // hero
       'hero-subtitle': 'Relive Classic Handheld Gaming',
-      'hero-desc': 'A Rust emulator for Dingoo A320 and Gemei A330 native software with MIPS32 and ARM32/Thumb runtimes',
+      'hero-desc': 'A Rust emulator for Dingoo A320, Gemei X760+ and Gemei A330 native software with MIPS32 and ARM32/Thumb runtimes',
       'hero-play': 'Play Online',
       'hero-download': 'Download',
       'hero-github': 'View Source',
       'hero-scroll': 'Scroll to explore',
       // about
       'about-title': 'Supported Handhelds and Formats',
-      'about-p1': 'DingooEmu supports Dingoo A320 <strong>.app</strong> software and Gemei A330 <strong>.cc</strong>, <strong>.c2s</strong>, and <strong>.c3s</strong> software.',
+      'about-p1': 'DingooEmu supports Dingoo A320 and Gemei X760+ <strong>.app</strong> software and Gemei A330 <strong>.cc</strong>, <strong>.c2m</strong>, <strong>.c2s</strong>, and <strong>.c3s</strong> software.',
       'about-p2': 'The loader validates the container, addresses, and architecture before selecting an isolated MIPS32 or ARM32/Thumb runtime.',
       'about-doom': 'The A330 DOOM and DOOM II ports have verified first-level controls, sound effects, and guest save/load. Music is disabled and full-game completion remains unverified.',
       'about-chip': 'Dual CPU Architectures',
       'about-chip-sub': 'MIPS32 + ARM32/Thumb',
-      'about-game': '4 CCDL Formats',
-      'about-game-sub': 'APP / CC / C2S / C3S',
+      'about-game': '5 CCDL Formats',
+      'about-game-sub': 'APP / CC / C2M / C2S / C3S',
       'about-emu-sub': 'Rust Emulator',
       // stats
       'stat-games': 'Game Formats',
-      'stat-games-sub': 'APP / CC / C2S / C3S',
+      'stat-games-sub': 'APP / CC / C2M / C2S / C3S',
       'stat-opcodes': 'Guest CPU Architectures',
       'stat-opcodes-sub': 'MIPS32 + ARM32/Thumb',
       'stat-platforms': 'Platforms',
@@ -201,7 +201,7 @@
       'feat-dual-title': 'Dual Frontend',
       'feat-dual-desc': 'A platform-independent core engine with separate Standalone and RetroArch frontends, sharing 100% of the emulation logic.',
       'feat-app-title': 'Multi-format CCDL Loading',
-      'feat-app-desc': 'Parse and validate .app, .cc, .c2s, and .c3s content, then select the matching device runtime.',
+      'feat-app-desc': 'Parse and validate .app, .cc, .c2m, .c2s, and .c3s content, then select the matching device runtime.',
       'feat-audio-title': 'PCM Audio',
       'feat-audio-desc': 'Guest PCM conversion, volume control, resampling, and synchronous or asynchronous frontend output.',
       'feat-retro-title': 'RetroArch Core',
@@ -240,7 +240,7 @@
       'qs-build-2': 'Build Standalone',
       'qs-build-3': 'Or build RetroArch core',
       // footer
-      'footer-desc': 'A Rust emulator for Dingoo A320 and Gemei A330 software',
+      'footer-desc': 'A Rust emulator for Dingoo A320, Gemei X760+ and Gemei A330 software',
       'footer-project': 'Project',
       'footer-play': 'Play Online',
       'footer-contributing': 'Contributing',

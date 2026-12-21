@@ -34,7 +34,7 @@ cargo test --workspace
 
 We welcome contributions in the following areas:
 
-- **Game compatibility testing** — Test `.app`, `.cc`, `.c2s`, and `.c3s` files and report results
+- **Game compatibility testing** — Test `.app`, `.cc`, `.c2m`, `.c2s`, and `.c3s` files and report results
 - **CPU instruction implementation** — Complete the MIPS32 and ARM32/Thumb interpreters
 - **SDK HLE functions** — Implement missing A320 and A330 SDK calls
 - **Platform porting** — Improve support for macOS, Android, iOS

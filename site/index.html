@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DingooEmu — 丁果 A320 与歌美 A330 模拟器</title>
-  <meta name="description" content="用 Rust 编写的丁果 A320 与歌美 A330 模拟器，支持 APP、CC、C2S、C3S 和 MIPS32、ARM32/Thumb 双架构">
+  <title>DingooEmu — 丁果 A320、歌美 X760+ 与歌美 A330 模拟器</title>
+  <meta name="description" content="用 Rust 编写的丁果 A320、歌美 X760+ 与歌美 A330 模拟器，支持 APP、CC、C2M、C2S、C3S 和 MIPS32、ARM32/Thumb 双架构">
   <link rel="icon" type="image/png" href="res/logo.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -45,7 +45,7 @@
         <span class="hero-title-line accent">Emulator</span>
       </h1>
       <p class="hero-subtitle" data-i18n="hero-subtitle">重温经典掌机游戏</p>
-      <p class="hero-desc" data-i18n="hero-desc">用 Rust 编写的丁果 A320 与歌美 A330 模拟器，支持 MIPS32 和 ARM32/Thumb 原生软件</p>
+      <p class="hero-desc" data-i18n="hero-desc">用 Rust 编写的丁果 A320、歌美 X760+ 与歌美 A330 模拟器，支持 MIPS32 和 ARM32/Thumb 原生软件</p>
       <div class="hero-badges">
         <img src="https://img.shields.io/github/v/release/AloysHF/DingooEmu?style=for-the-badge" alt="Release">
         <img src="https://img.shields.io/badge/license-BSD%203--Clause-blue?style=for-the-badge" alt="License">
@@ -79,7 +79,7 @@
       <div class="about-grid">
         <div class="about-text fade-in-up">
           <h2 data-i18n="about-title">支持的掌机与格式</h2>
-          <p data-i18n="about-p1">DingooEmu 支持丁果 A320 的 <strong>.app</strong> 原生软件，以及歌美 A330 的 <strong>.cc</strong>、<strong>.c2s</strong> 和 <strong>.c3s</strong> 原生软件。</p>
+          <p data-i18n="about-p1">DingooEmu 支持丁果 A320 与歌美 X760+ 的 <strong>.app</strong> 原生软件，以及歌美 A330 的 <strong>.cc</strong>、<strong>.c2m</strong>、<strong>.c2s</strong> 和 <strong>.c3s</strong> 原生软件。</p>
           <p data-i18n="about-p2">加载器会验证容器、地址和架构，再选择彼此隔离的 MIPS32 或 ARM32/Thumb 运行时。</p>
           <p data-i18n="about-doom">A330 的 DOOM 与 DOOM II 移植版已验证第一关操作、音效和游戏存档读写；背景音乐未启用，尚未验证全程通关。</p>
         </div>
@@ -93,8 +93,8 @@
             <div class="diagram-arrow">→</div>
             <div class="diagram-node">
               <div class="diagram-icon game-icon"></div>
-              <span data-i18n="about-game">4 种 CCDL 格式</span>
-              <small data-i18n="about-game-sub">APP / CC / C2S / C3S</small>
+              <span data-i18n="about-game">5 种 CCDL 格式</span>
+              <small data-i18n="about-game-sub">APP / CC / C2M / C2S / C3S</small>
             </div>
             <div class="diagram-arrow">→</div>
             <div class="diagram-node highlight">
@@ -113,9 +113,9 @@
     <div class="container">
       <div class="stats-grid">
         <div class="stat-item fade-in-up">
-          <div class="stat-number" data-target="4">0</div>
+          <div class="stat-number" data-target="5">0</div>
           <div class="stat-label" data-i18n="stat-games">支持游戏格式</div>
-          <div class="stat-sub" data-i18n="stat-games-sub">APP / CC / C2S / C3S</div>
+          <div class="stat-sub" data-i18n="stat-games-sub">APP / CC / C2M / C2S / C3S</div>
         </div>
         <div class="stat-item fade-in-up">
           <div class="stat-number" data-target="2">0</div>
@@ -168,7 +168,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
           </div>
           <h3 data-i18n="feat-app-title">多格式 CCDL 加载</h3>
-          <p data-i18n="feat-app-desc">解析并验证 .app、.cc、.c2s 和 .c3s，自动选择匹配的设备运行时。</p>
+          <p data-i18n="feat-app-desc">解析并验证 .app、.cc、.c2m、.c2s 和 .c3s，自动选择匹配的设备运行时。</p>
         </div>
         <div class="feature-card fade-in-up">
           <div class="feature-icon">
@@ -362,7 +362,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <span class="footer-name">DingooEmu</span>
-          <p data-i18n="footer-desc">用 Rust 编写的丁果 A320 与歌美 A330 模拟器</p>
+          <p data-i18n="footer-desc">用 Rust 编写的丁果 A320、歌美 X760+ 与歌美 A330 模拟器</p>
         </div>
         <div class="footer-links">
           <h4 data-i18n="footer-project">项目</h4>

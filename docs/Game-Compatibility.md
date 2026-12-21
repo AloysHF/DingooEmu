@@ -9,9 +9,13 @@ input, sound effects, guest save/load, and normal quit. The table below remains
 a startup-only A320 matrix.
 
 This published matrix currently covers Dingoo A320 `.app` content. DingooEmu
-also accepts Gemei A330 `.cc`, `.c2s`, and `.c3s` content, but those formats do
+also accepts Gemei X760+ `.app` content and Gemei A330 `.cc`, `.c2m`, `.c2s`,
+and `.c3s` content, but those formats do
 not yet have an equivalent public per-game compatibility matrix. Format support
-must not be interpreted as a claim that every title is playable.
+must not be interpreted as a claim that every title is playable. A maintainer
+`.c2m` sample has been checked at the startup level: it loads through the A330
+retail runtime, renders a title frame, and runs 600 ticks with no unknown SDK
+calls.
 
 On September 5, 2026, the maintainer A330 smoke set (10 `.cc`, 3 `.c2s`, and
 3 `.c3s` packages) was run without input for 600 emulated ticks in release

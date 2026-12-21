@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="在浏览器中选择本机的丁果 A320 或歌美 A330 游戏文件即可直接游玩，无需安装。由 EmulatorJS 与 DingooEmu WebAssembly 核心驱动。">
+  <meta name="description" content="在浏览器中选择本机的丁果 A320、歌美 X760+ 或歌美 A330 游戏文件即可直接游玩，无需安装。由 EmulatorJS 与 DingooEmu WebAssembly 核心驱动。">
   <meta name="theme-color" content="#0A0E14">
   <title>在线试玩丁果 A320 游戏 — DingooEmu</title>
   <link rel="icon" type="image/png" href="res/logo.png">
@@ -36,7 +36,7 @@
   <main class="play-main">
     <p class="play-eyebrow"><span class="play-pulse"></span> <span data-i18n="eyebrow">BROWSER PLAY · EMULATORJS</span></p>
     <h1 class="play-title" data-i18n="title">在线试玩 <span>丁果 A320</span> 游戏</h1>
-    <p class="play-subtitle" data-i18n="subtitle">选择本机上的游戏 <code>.app</code>、<code>.cc</code>、<code>.c2s</code> 或 <code>.c3s</code> 文件，由 <strong>EmulatorJS</strong> 与 DingooEmu WebAssembly 核心在浏览器中直接运行，无需安装。</p>
+    <p class="play-subtitle" data-i18n="subtitle">选择本机上的游戏 <code>.app</code>、<code>.cc</code>、<code>.c2m</code>、<code>.c2s</code> 或 <code>.c3s</code> 文件，由 <strong>EmulatorJS</strong> 与 DingooEmu WebAssembly 核心在浏览器中直接运行，无需安装。</p>
 
     <div class="play-stage">
       <div id="game"></div>
@@ -48,10 +48,10 @@
 
       <div id="play-picker" class="play-overlay">
         <h2 data-i18n="picker-title">选择游戏文件</h2>
-        <p data-i18n="picker-desc">请选择自包含的 <code>.app</code>、<code>.cc</code>、<code>.c2s</code> 或 <code>.c3s</code> 游戏文件。文件只在浏览器本地处理，不会被上传。</p>
+        <p data-i18n="picker-desc">请选择自包含的 <code>.app</code>、<code>.cc</code>、<code>.c2m</code>、<code>.c2s</code> 或 <code>.c3s</code> 游戏文件。文件只在浏览器本地处理，不会被上传。</p>
         <label class="btn btn-primary play-pick">
           <span data-i18n="pick-label">选择文件</span>
-          <input id="play-file" type="file" accept=".app,.cc,.c2s,.c3s,application/octet-stream" hidden>
+          <input id="play-file" type="file" accept=".app,.cc,.c2m,.c2s,.c3s,application/octet-stream" hidden>
         </label>
         <p id="play-picker-error" class="play-picker-error" hidden></p>
         <p class="play-picker-hint" data-i18n="picker-hint">也可以把文件拖进窗口。可玩的游戏见 <a href="https://github.com/AloysHF/DingooEmu/blob/master/docs/Game-Compatibility.md">游戏兼容列表</a>。</p>
@@ -83,19 +83,19 @@
       var translations = {
         zh: {
           'meta-title': '在线试玩丁果 A320 游戏 — DingooEmu',
-          'meta-desc': '在浏览器中选择本机的丁果 A320 或歌美 A330 游戏文件即可直接游玩，无需安装。由 EmulatorJS 与 DingooEmu WebAssembly 核心驱动。',
+          'meta-desc': '在浏览器中选择本机的丁果 A320、歌美 X760+ 或歌美 A330 游戏文件即可直接游玩，无需安装。由 EmulatorJS 与 DingooEmu WebAssembly 核心驱动。',
           'nav-home': '返回首页',
           'nav-features': '核心特性',
           'nav-games': '游戏库',
           'eyebrow': 'BROWSER PLAY · EMULATORJS',
           'title': '在线试玩 <span>丁果 A320</span> 游戏',
-          'subtitle': '选择本机上的游戏 <code>.app</code>、<code>.cc</code>、<code>.c2s</code> 或 <code>.c3s</code> 文件，由 <strong>EmulatorJS</strong> 与 DingooEmu WebAssembly 核心在浏览器中直接运行，无需安装。',
+          'subtitle': '选择本机上的游戏 <code>.app</code>、<code>.cc</code>、<code>.c2m</code>、<code>.c2s</code> 或 <code>.c3s</code> 文件，由 <strong>EmulatorJS</strong> 与 DingooEmu WebAssembly 核心在浏览器中直接运行，无需安装。',
           'status-title': '正在加载核心…',
           'status-desc': '首次启动需要下载 WebAssembly 核心，请稍候。',
           'picker-title': '选择游戏文件',
-          'picker-desc': '请选择自包含的 <code>.app</code>、<code>.cc</code>、<code>.c2s</code> 或 <code>.c3s</code> 游戏文件。文件只在浏览器本地处理，不会被上传。',
+          'picker-desc': '请选择自包含的 <code>.app</code>、<code>.cc</code>、<code>.c2m</code>、<code>.c2s</code> 或 <code>.c3s</code> 游戏文件。文件只在浏览器本地处理，不会被上传。',
           'pick-label': '选择文件',
-          'pick-invalid': '仅支持自包含的 .app、.cc、.c2s 或 .c3s 游戏文件。',
+          'pick-invalid': '仅支持自包含的 .app、.cc、.c2m、.c2s 或 .c3s 游戏文件。',
           'picker-hint': '也可以把文件拖进窗口。可玩的游戏见 <a href="https://github.com/AloysHF/DingooEmu/blob/master/docs/Game-Compatibility.md">游戏兼容列表</a>。',
           'error-title': '无法启动在线模拟器',
           'error-text': 'EmulatorJS 运行时未部署（缺少 <code>data/loader.js</code>）。请在本地通过 Pages 部署流程生成 <code>site/data</code>，或直接使用独立版模拟器。',
@@ -110,19 +110,19 @@
         },
         en: {
           'meta-title': 'Play Dingoo A320 Games Online — DingooEmu',
-          'meta-desc': 'Play a Dingoo A320 or Gemei A330 game from your device right in the browser, no install required. Powered by EmulatorJS and the DingooEmu WebAssembly core.',
+          'meta-desc': 'Play a Dingoo A320, Gemei X760+ or Gemei A330 game from your device right in the browser, no install required. Powered by EmulatorJS and the DingooEmu WebAssembly core.',
           'nav-home': 'Back to Home',
           'nav-features': 'Features',
           'nav-games': 'Games',
           'eyebrow': 'BROWSER PLAY · EMULATORJS',
           'title': 'Play <span>Dingoo A320</span> Games Online',
-          'subtitle': 'Pick a game <code>.app</code>, <code>.cc</code>, <code>.c2s</code> or <code>.c3s</code> file from your device — <strong>EmulatorJS</strong> and the DingooEmu WebAssembly core run it right in the browser.',
+          'subtitle': 'Pick a game <code>.app</code>, <code>.cc</code>, <code>.c2m</code>, <code>.c2s</code> or <code>.c3s</code> file from your device — <strong>EmulatorJS</strong> and the DingooEmu WebAssembly core run it right in the browser.',
           'status-title': 'Loading core…',
           'status-desc': 'The first launch downloads the WebAssembly core.',
           'picker-title': 'Choose a game file',
-          'picker-desc': 'Pick a self-contained <code>.app</code>, <code>.cc</code>, <code>.c2s</code> or <code>.c3s</code> game. The file is processed locally in your browser and never uploaded.',
+          'picker-desc': 'Pick a self-contained <code>.app</code>, <code>.cc</code>, <code>.c2m</code>, <code>.c2s</code> or <code>.c3s</code> game. The file is processed locally in your browser and never uploaded.',
           'pick-label': 'Choose File',
-          'pick-invalid': 'Only self-contained .app, .cc, .c2s or .c3s game files are supported.',
+          'pick-invalid': 'Only self-contained .app, .cc, .c2m, .c2s or .c3s game files are supported.',
           'picker-hint': 'You can also drop a file onto the window. See the <a href="https://github.com/AloysHF/DingooEmu/blob/master/docs/Game-Compatibility.md">game compatibility list</a> for playable titles.',
           'error-title': 'Unable to start the online emulator',
           'error-text': 'The EmulatorJS runtime is not deployed (missing <code>data/loader.js</code>). Generate <code>site/data</code> through the Pages workflow, or use the standalone emulator.',
@@ -171,7 +171,7 @@
       }
 
       var RUNTIME_PATH = 'data/';
-      var GAME_EXTENSIONS = /\.(app|cc|c2s|c3s)$/i;
+      var GAME_EXTENSIONS = /\.(app|cc|c2m|c2s|c3s)$/i;
       var stage = document.querySelector('.play-stage');
       var status = document.getElementById('play-status');
       var picker = document.getElementById('play-picker');

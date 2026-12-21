@@ -1,7 +1,8 @@
 # iOS Libretro Core
 
-DingooEmu runs as a libretro core on RetroArch, allowing Dingoo A320 `.app`
-and Gemei A330 `.cc`, `.c2s`, and `.c3s` software to run on iPhone and iPad.
+DingooEmu runs as a libretro core on RetroArch, allowing Dingoo A320 and Gemei
+X760+ `.app` and Gemei A330 `.cc`, `.c2m`, `.c2s`, and `.c3s` software to run on
+iPhone and iPad.
 
 > **Note**: iOS does not currently support downloading cores via RetroArch's Online Updater. You need to manually inject the core into the RetroArch IPA. This limitation may be resolved in future RetroArch releases.
 
@@ -66,7 +67,7 @@ This is the most critical step on iOS. The modified IPA must be re-signed before
    - Update Overlays
 4. Restart RetroArch
 
-The Dingoo A320 / Gemei A330 core should now appear in the core list automatically.
+The Dingoo A320 / Gemei X760+ / Gemei A330 core should now appear in the core list automatically.
 
 ### Troubleshooting
 

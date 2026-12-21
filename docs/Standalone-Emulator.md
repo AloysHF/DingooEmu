@@ -1,8 +1,8 @@
 # Standalone Emulator
 
 This guide covers installing and running the standalone `dingoo-emu` binary,
-loading Dingoo A320 and Gemei A330 native software, keyboard and gamepad
-controls, screenshot mode, and every command-line option.
+loading Dingoo A320, Gemei X760+, and Gemei A330 native software, keyboard and
+gamepad controls, screenshot mode, and every command-line option.
 
 ## Installation
 
@@ -26,15 +26,16 @@ Windows).
 
 ## Loading Games
 
-The standalone emulator accepts Dingoo A320 `.app` files, Gemei A330 firmware
-1.0 `.cc` files, and later A330 `.c2s` (2D) and `.c3s` (3D) files. The extension
+The standalone emulator accepts Dingoo A320 and Gemei X760+ `.app` files,
+Gemei A330 firmware 1.0 `.cc` files, Gemei A330 `.c2m` CC-family files, and
+later A330 `.c2s` (2D) and `.c3s` (3D) files. The extension
 identifies the content category, while validated RAWD metadata selects the A320
 or A330 device runtime and, for A330, its retail or homebrew ABI profile. A
 category/target mismatch is rejected; renaming a file cannot change its CPU.
 
 ```bash
 dingoo-emu path/to/game.app
-dingoo-emu path/to/game.c2s
+dingoo-emu path/to/game.c2m
 ```
 
 You can always print the built-in help with:
@@ -53,7 +54,7 @@ dingoo-emu [OPTIONS] <PATH>
 
 | Option | Value | Default | Description |
 |---|---|---|---|
-| `<PATH>` | path | *required* | Path to an `.app`, `.cc`, `.c2s`, or `.c3s` file. |
+| `<PATH>` | path | *required* | Path to an `.app`, `.cc`, `.c2m`, `.c2s`, or `.c3s` file. |
 | `-s, --scale <N>` | `1`–`16` | `2` | Validated integer scaling factor for the window. |
 | `-f, --fullscreen` | flag | off | Open a borderless window at the desktop resolution. |
 | `-v, --volume <N>` | `0`–`100` | `100` | Set the host master volume; `0` mutes output. |

@@ -1,7 +1,7 @@
 # Software Information
-display_name = "Dingoo Digital - Dingoo A320 / Gemei - Gemei A330 (DingooEmu)"
+display_name = "Dingoo Digital - Dingoo A320 / Gemei X760+ / Gemei A330 (DingooEmu)"
 authors = "Aloys"
-supported_extensions = "app|cc|c2s|c3s"
+supported_extensions = "app|cc|c2m|c2s|c3s"
 corename = "dingooemu"
 categories = "Emulator"
 license = "BSD-3-Clause"
@@ -10,7 +10,7 @@ display_version = "0.4.0"
 
 # Hardware Information
 manufacturer = "Dingoo Digital|Gemei"
-systemname = "Dingoo A320 / Gemei A330"
+systemname = "Dingoo A320 / Gemei X760+ / Gemei A330"
 systemid = "dingoo-a320"
 
 # Libretro Features
@@ -29,4 +29,4 @@ needs_fullpath = "true"
 disk_control = "false"
 is_experimental = "false"
 
-description = "DingooEmu emulates Dingoo A320 APP games and Gemei A330 CC, C2S, and C3S games."
+description = "DingooEmu emulates Dingoo A320 and Gemei X760+ APP games and Gemei A330 CC, C2M, C2S, and C3S games."

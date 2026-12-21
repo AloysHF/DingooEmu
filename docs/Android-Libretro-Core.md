@@ -11,7 +11,7 @@ The easiest way is to download the core directly from RetroArch's built-in Onlin
 
 1. Open RetroArch
 2. Go to **Main Menu → Online Updater → Core Downloader**
-3. Find and select **Dingoo Digital - Dingoo A320 / Gemei - Gemei A330 (DingooEmu)**, wait for the download to complete
+3. Find and select **Dingoo Digital - Dingoo A320 / Gemei X760+ / Gemei A330 (DingooEmu)**, wait for the download to complete
 4. Go back to **Main Menu → Load Core** — the DingooEmu core should appear
 
 To update an installed core:
@@ -34,12 +34,13 @@ If the Online Updater is not available, you can install the core manually:
    and copy `dingooemu_libretro.info` into RetroArch's `info/` directory.
 3. **Load** the core and content the same way as on desktop.
 
-The Android core accepts Dingoo A320 `.app` content, Gemei A330 firmware 1.0
-`.cc` content, and later A330 `.c2s` (2D) and `.c3s` (3D) content.
+The Android core accepts Dingoo A320 and Gemei X760+ `.app` content, Gemei
+A330 firmware 1.0 `.cc` content, Gemei A330 `.c2m` CC-family content, and later
+A330 `.c2s` (2D) and `.c3s` (3D) content.
 
 ## CPU execution engines
 
-For APP/MIPS and CC/C2S/C3S ARM content, the `arm64-v8a` and `x86_64` cores use
+For APP/MIPS and CC/C2M/C2S/C3S ARM content, the `arm64-v8a` and `x86_64` cores use
 a tiered JIT by default. Frequently executed integer blocks are translated to native code,
 while unsupported or low-frequency paths continue through the cached
 interpreter. Compilation is rate-limited to avoid introducing frame-time
@@ -97,7 +98,7 @@ The CI release workflow performs this packaging automatically.
 `crates/dingooemu-libretro/android.json` describes the core for frontends that
 bundle several emulators in one application, such as
 [RetroDroid](https://github.com/AloysHF/RetroDroid). It reports the system id
-`dingoo`, the library name `libdingooemu.so`, the `.app`/`.cc`/`.c2s`/`.c3s`
+`dingoo`, the library name `libdingooemu.so`, the `.app`/`.cc`/`.c2m`/`.c2s`/`.c3s`
 content extensions, save-state format version `1` and the `dpad-abcd-select`
 input layout. The core requires no BIOS or firmware file: every game boots from
 its own content package, and battery saves are written to the frontend's save

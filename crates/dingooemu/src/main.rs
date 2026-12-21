@@ -127,15 +127,15 @@ mod screen {
     }
 }
 
-/// Dingoo A320 and Gemei A330 emulator
+/// Dingoo A320 / Gemei X760+ / Gemei A330 emulator
 #[derive(Parser, Debug)]
 #[command(
     name = "dingoo-emu",
     version,
-    about = "A Dingoo A320 and Gemei A330 emulator written in Rust"
+    about = "A Dingoo A320, Gemei X760+ and Gemei A330 emulator written in Rust"
 )]
 struct Args {
-    /// Path to an .app, .cc, .c2s, or .c3s game file
+    /// Path to an .app, .cc, .c2m, .c2s, or .c3s game file
     path: String,
 
     /// Window scale factor
@@ -303,7 +303,7 @@ fn run_emulation(args: &Args, emu: &mut Emulator) -> anyhow::Result<()> {
         };
 
         let mut window = Window::new(
-            "Dingoo A320 / Gemei A330 Emulator",
+            "Dingoo A320 / Gemei X760+ / Gemei A330 Emulator",
             width,
             height,
             WindowOptions {

@@ -12,7 +12,7 @@ supported frontend features, and controls.
 
 1. Open RetroArch.
 2. Go to **Main Menu > Online Updater > Core Downloader**.
-3. Select **Dingoo Digital - Dingoo A320 / Gemei - Gemei A330 (DingooEmu)**.
+3. Select **Dingoo Digital - Dingoo A320 / Gemei X760+ / Gemei A330 (DingooEmu)**.
 
 ### Manual Installation
 
@@ -62,19 +62,22 @@ platform-specific installation requirements:
 
 ## Loading Games
 
-1. Open RetroArch and select **Load Core > Dingoo Digital - Dingoo A320 / Gemei - Gemei A330 (DingooEmu)**.
+1. Open RetroArch and select **Load Core > Dingoo Digital - Dingoo A320 / Gemei X760+ / Gemei A330 (DingooEmu)**.
 2. Select **Load Content**.
-3. Choose an `.app`, `.cc`, `.c2s`, or `.c3s` file.
+3. Choose an `.app`, `.cc`, `.c2m`, `.c2s`, or `.c3s` file.
 
 | Device generation | Native content | Guest CPU |
 |---|---|---|
-| Dingoo A320 | `.app` | MIPS32 |
+| Dingoo A320 and Gemei X760+ | `.app` | MIPS32 |
 | Gemei A330 firmware 1.0 | `.cc` | ARM32/Thumb |
+| Gemei A330 CC-family container suffix | `.c2m` | ARM32/Thumb |
 | Later Gemei A330 firmware, 2D software | `.c2s` | ARM32/Thumb |
 | Later Gemei A330 firmware, 3D software | `.c3s` | ARM32/Thumb |
 
 Renaming a file is not enough to change its target. The extension supplies a
-content category only. The core validates the CCDL container, derives the
+content category only; `.c2m`, `.c2s`, and `.c3s` are CC-family suffixes loaded
+by the same A330 ARM runtime as `.cc`. The core validates the CCDL container,
+derives the
 device and A330 ABI profile from RAWD metadata, verifies that the category is
 compatible with that target, and then selects the runtime.
 
@@ -87,7 +90,7 @@ compatible with that target, and then selects the runtime.
 - 60 Hz guest frame pacing using frontend timing during asynchronous audio,
   including on 90/120/144 Hz displays
 - RetroPad input handling
-- `.app`, `.cc`, `.c2s`, and `.c3s` content loading
+- `.app`, `.cc`, `.c2m`, `.c2s`, and `.c3s` content loading
 - Cold reset through RetroArch's **Reset** command
 - Persistent guest save files in RetroArch's configured save directory
 - Save states with content identity and corruption checks

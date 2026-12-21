@@ -1,4 +1,4 @@
-# DingooEmu — A Dingoo A320 and Gemei A330 emulator written in Rust
+# DingooEmu — A Dingoo(丁果) A320, Gemei(歌美) X760+ and Gemei A330 emulator written in Rust
 
 <p align="center">
   <img src="res/logo-banner.png" alt="DingooEmu" width="600">
@@ -16,21 +16,25 @@
   <a href="https://qm.qq.com/q/LAO7DKAWUC"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-Join%20Us-12B7F5?logo=tencent-qq&logoColor=white" alt="QQ Group"></a>
 </p>
 
-DingooEmu runs native software for the Dingoo A320 and Gemei A330 handhelds.
-It selects an isolated MIPS32 or ARM32/Thumb runtime after validating the
-content container, then provides the matching device memory and SDK services.
+DingooEmu runs native software for the Dingoo A320, Gemei X760+, and Gemei
+A330 handhelds. It selects an isolated MIPS32 or ARM32/Thumb runtime after
+validating the content container, then provides the matching device memory and
+SDK services.
 
 | Device generation | Native content | Guest CPU |
 |---|---|---|
-| Dingoo A320 | `.app` | MIPS32 |
+| Dingoo A320 and Gemei X760+ | `.app` | MIPS32 |
 | Gemei A330 firmware 1.0 | `.cc` | ARM32/Thumb |
+| Gemei A330 CC-family container suffix | `.c2m` | ARM32/Thumb |
 | Later Gemei A330 firmware, 2D software | `.c2s` | ARM32/Thumb |
 | Later Gemei A330 firmware, 3D software | `.c3s` | ARM32/Thumb |
 
 The extension identifies a content category; it does not directly choose a
-CPU or runtime. DingooEmu validates the CCDL package, derives the device and ABI
-profile from RAWD metadata, checks that the category can carry that target, and
-only then selects the A320 or A330 runtime.
+CPU or runtime. `.c2m`, `.c2s`, and `.c3s` are CC-family container suffixes
+loaded by the same A330 ARM runtime as `.cc`. DingooEmu validates the CCDL
+package, derives the device and ABI profile from RAWD metadata, checks that
+the category can carry that target, and only then selects the A320 or A330
+runtime.
 
 The tested A330 `DOOM-A330.cc` and `DOOM2-A330.cc` ports support first-level
 play, movement, firing, automap, sound effects, guest save/load, and normal quit.
@@ -46,13 +50,13 @@ identifiers, limitations, and reproducible checks.
 - **HLE (High-Level Emulation)** — Architecture-specific SDK bridges for graphics, input, audio, timing, random-access files and directory enumeration, resources, tasks, and synchronization
 - **Auditable compatibility diagnostics** — Aggregate unknown SDK calls and emit per-game JSON reports for review
 - **Visible A330 exit diagnostics** — Replace an otherwise solid final frame with a readable guest-exit panel and the last semihosting message
-- **Multi-format loading** — Validated `.app`, `.cc`, `.c2s`, and `.c3s` CCDL packages with automatic runtime selection
+- **Multi-format loading** — Validated `.app`, `.cc`, `.c2m`, `.c2s`, and `.c3s` CCDL packages with automatic runtime selection
 - **Frame rendering** — Native RGB565 output with 320×240 landscape and counterclockwise-rotated 240×320 portrait modes, plus source-aware RGB565 and XRGB8888 guest framebuffer handling
 - **PCM audio output** — Dingoo waveout playback with format conversion, volume, and resampling
 - **Screenshot mode** — Headless frame capture for automated testing and preview generation
 - **Batch screenshot** — Process multiple `.app` files with `scripts/batch-screenshots.ps1`
 - **RetroArch integration** — libretro core with live screen-orientation and volume options, asynchronous audio delivery, 60 Hz game pacing on high-refresh-rate displays, RetroPad input, reset, persistent files, save states, cheats, and memory access
-- **Browser play** — EmulatorJS core compiled to WebAssembly, with a ready-to-use [online player](https://AloysHF.github.io/DingooEmu/play.html) that runs self-contained `.app`, `.cc`, `.c2s`, and `.c3s` files without uploading them
+- **Browser play** — EmulatorJS core compiled to WebAssembly, with a ready-to-use [online player](https://AloysHF.github.io/DingooEmu/play.html) that runs self-contained `.app`, `.cc`, `.c2m`, `.c2s`, and `.c3s` files without uploading them
 - **Cross-platform** — Windows, Linux, macOS
 
 ## Usage
@@ -64,7 +68,7 @@ Download the latest binary from the
 
 ```bash
 dingoo-emu path/to/game.app
-# or: dingoo-emu path/to/game.c2s
+# or: dingoo-emu path/to/game.c2m
 ```
 
 See the [Standalone Emulator](docs/Standalone-Emulator.md) guide for
@@ -74,9 +78,9 @@ installation, keyboard controls, screenshot mode, and all command-line options.
 
 <!-- TODO: Publish DingooEmu in the official RetroArch Core Downloader index. -->
 
-Install **Dingoo Digital - Dingoo A320 / Gemei - Gemei A330 (DingooEmu)** from RetroArch's Core
+Install **Dingoo Digital - Dingoo A320 / Gemei X760+ / Gemei A330 (DingooEmu)** from RetroArch's Core
 Downloader, or install the release files manually, then load an `.app`, `.cc`,
-`.c2s`, or `.c3s` file through
+`.c2m`, `.c2s`, or `.c3s` file through
 **Load Content**.
 
 See the [RetroArch Core](docs/RetroArch-Core.md) guide for installation,

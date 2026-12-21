@@ -1080,7 +1080,12 @@ mod tests {
         assert_eq!(app.architecture(), GuestArchitecture::Mips32);
         assert_eq!(app.arm_profile(), None);
 
-        for format in [ContentFormat::Cc, ContentFormat::C2s, ContentFormat::C3s] {
+        for format in [
+            ContentFormat::Cc,
+            ContentFormat::C2m,
+            ContentFormat::C2s,
+            ContentFormat::C3s,
+        ] {
             let retail = minimal_package(ArmProfile::RETAIL_ORIGIN, format);
             assert_eq!(retail.target(), TargetDevice::GemeiA330(ArmProfile::Retail));
             assert_eq!(retail.architecture(), GuestArchitecture::Arm32);
