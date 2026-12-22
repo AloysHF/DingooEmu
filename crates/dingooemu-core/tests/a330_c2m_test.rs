@@ -26,10 +26,11 @@ fn c2m_package_boots_to_a_visible_frame() {
     );
 
     let frame = emu.framebuffer();
-    assert!(!frame.is_empty(), "framebuffer must not be empty");
-    let first = &frame[..2];
+    let (pixels, _) = frame.as_chunks::<2>();
+    assert!(!pixels.is_empty(), "framebuffer must be available");
+    let first = pixels[0];
     assert!(
-        frame.chunks_exact(2).any(|pixel| pixel != first),
+        pixels.iter().any(|&pixel| pixel != first),
         "frame must not be a single solid color"
     );
 }
