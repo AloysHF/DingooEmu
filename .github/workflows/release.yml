@@ -674,6 +674,15 @@ jobs:
           # HAVE_VITAGLES=1 is the piglet path RetroArch's own CI builds.
           cp target/armv7-sony-vita-newlibeabihf/release/libdingooemu.a \
             retroarch/libretro_vita.a
+          # Apply the shared PS Vita static-core setup patch and generate
+          # the per-core game library configuration header.
+          patch -p1 -d retroarch --batch --forward < .github/psv/psv-static-core.patch
+          cat > retroarch/psv_core_setup.h <<'EOF'
+          #define PSV_CORE_GAME_DIR "ux0:/data/dingoo"
+          #define PSV_CORE_GAME_EXTENSIONS "app|cc|c2m|c2s|c3s"
+          #define PSV_CORE_NAME "DingooEmu"
+          #define PSV_CORE_PLAYLIST_FILE "dingoo.lpl"
+          EOF
           make -C retroarch -f Makefile.vita HAVE_VITAGLES=1 VITA_TITLE_ID=DING00001 VITA_TITLE_NAME="DingooEmu RetroArch" -j"$(nproc)"
           ls -la retroarch/retroarch_vita.vpk
 
