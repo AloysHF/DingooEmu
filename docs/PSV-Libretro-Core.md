@@ -18,15 +18,37 @@ gives the C cores, for the buildbot's own packaging pipeline.
 
 ## Installation
 
-1. Download `dingooemu_libretro.vpk` from the
-   [Releases](https://github.com/AloysHF/DingooEmu/releases) page.
-2. Copy it to the memory card and install it with VitaShell, or install it
-   directly in the Vita3K emulator.
-3. Start RetroArch from the LiveArea bubble and load content as usual.
+1. On a real Vita, install the Pigs In A Blanket (PIB) shader-compiler
+   modules at `ur0:data/external/libScePiglet.suprx` and
+   `ur0:data/external/libshacccg.suprx` — the
+   [PIB Configuration Tool](https://github.com/SonicMastr/PIB-Configuration-Tool/releases)
+   and ShaRKF00D both install them. Without these modules RetroArch's GL
+   video driver exits with `C2-12828-1` during startup.
+2. Download `dingooemu_libretro.vpk` from the
+   [Releases](https://github.com/AloysHF/DingooEmu/releases) page, copy it to the
+   memory card and install it with VitaShell.
+3. Put the game files under `ux0:retrovita/roms/dingooemu/` (one subfolder per game when a title
+   needs several files, e.g. a disc image and its cue sheet). Supported
+   extensions: `app|cc|c2m|c2s|c3s`. Launching RetroArch once also creates the
+   folder.
+4. Start RetroArch from the LiveArea bubble. On every startup it ensures the
+   needed settings in `ux0:data/retroarch/retroarch.cfg`
+   (`video_driver = "gl"`, `always_reload_core_on_run_content = "false"`,
+   `libretro_path = "builtin"`, `system_directory = "ux0:/retrovita/bios"`),
+   creates
+   `ux0:data/retroarch/retroarch-salamander.cfg`, and scans `ux0:retrovita/roms/dingooemu/` into
+   the playlist `ux0:data/retroarch/playlists/dingooemu.lpl`.
+5. Open **Playlists -> dingooemu** and choose a game, or use **Load Content**
+   to browse to the game file directly; the built-in core is used
+   automatically.
 
 The VPK's TITLE_ID is `DING00001`, so it can be installed alongside the other
 emulator VPKs without replacing them. A single multi-core VPK (salamander
 launcher) is future work, not what these builds produce today.
+
+To add more games later, copy them into `ux0:retrovita/roms/dingooemu/` and restart RetroArch: the
+startup scan refreshes the playlist automatically, with no config file or
+playlist JSON to edit.
 
 ## How the build works
 
@@ -48,17 +70,27 @@ copies it into the RetroArch tree as `libretro_vita.a`, and builds
 `Makefile.vita` with `HAVE_VITAGLES=1` — the piglet path RetroArch's own
 CI uses — which links RetroArch and the core into one `retroarch_vita.vpk`.
 
-RetroArch is pinned to commit
+Before the build, the workflow writes `retroarch/psv_core_setup.h` with
+this core's name, game directory and supported extensions. The RetroArch
+source itself comes from the
+[`AloysHF/RetroArch` `psv-static-core` branch](https://github.com/AloysHF/RetroArch/tree/psv-static-core),
+which carries the shared Vita startup hook: it prepares the config files,
+scans the game directory into a playlist, and makes Load Content offer the
+built-in core when the core info list is empty.
+
+The fork branch is based on upstream commit
 [`1adb70d`](https://github.com/libretro/RetroArch/commit/1adb70d965ac23160e1c51bed0d48a52047d439c)
 ("vita: compatibility updates with latest SDK"): the `v1.22.2` tag predates
 its gcc-15 cast fix and does not build against the buildbot image's
-toolchain.
+toolchain. Rebasing the fork branch onto a newer RetroArch release does
+not require changes to this repository.
 
 ## Known limitations
 
-- Neither the VPK nor the linked ELF has been run on a Vita or in Vita3K
-  yet. The build is verified by the symbol gate and by the link itself; the
-  console run is still to happen.
+- Boot was verified on a real Vita (Enso 3.65 with the PIB modules
+  installed): RetroArch 1.22.2 reaches the XMB menu with the core loaded and
+  no errors in `retroarch.log`. Content loading for individual titles was not
+  part of that run, and the VPK has not been tried in Vita3K.
 - `mprotect` is a no-op in this environment: JIT cores cannot run here.
   DingooEmu is an interpreter, so it is unaffected.
 - Panics abort: there is no unwinder, so a panic ends RetroArch rather than
@@ -75,6 +107,10 @@ toolchain.
   `retroarch_vita.vpk`; the ELF contains the DingooEmu emulation symbols.
 - All of the above was run locally against VitaSDK 2026.08 before the CI
   job was written; CI repeats the same steps in the buildbot image.
+- On a real Vita (Enso 3.65 with the PIB modules): RetroArch 1.22.2 opens
+  the XMB menu with the core loaded over the GL video driver (`vita` EGL
+  context), reports the core's 320x240 @ 59.9401 Hz geometry, and leaves no
+  `[ERROR]` line in `retroarch.log`.
 
 ## Building locally
 
@@ -91,10 +127,16 @@ cargo +nightly rustc -p dingooemu-libretro \
   --release --target armv7-sony-vita-newlibeabihf \
   --crate-type staticlib -Z build-std=std,panic_abort
 
-git clone https://github.com/libretro/RetroArch.git retroarch
-git -C retroarch checkout 1adb70d965ac23160e1c51bed0d48a52047d439c
+git clone --branch psv-static-core --depth 1 https://github.com/AloysHF/RetroArch.git retroarch
 cp target/armv7-sony-vita-newlibeabihf/release/libdingooemu.a \
   retroarch/libretro_vita.a
+cat > retroarch/psv_core_setup.h <<'EOF'
+#define PSV_CORE_GAME_DIR "ux0:/retrovita/roms/dingooemu"
+#define PSV_CORE_GAME_EXTENSIONS "app|cc|c2m|c2s|c3s"
+#define PSV_CORE_NAME "DingooEmu"
+#define PSV_CORE_PLAYLIST_FILE "dingooemu.lpl"
+EOF
+cp res/logo_psv.png retroarch/pkg/vita/assets/ICON0.PNG
 make -C retroarch -f Makefile.vita HAVE_VITAGLES=1 VITA_TITLE_ID=DING00001 VITA_TITLE_NAME="DingooEmu RetroArch" -j"$(nproc)"
 # -> retroarch/retroarch_vita.vpk
 ```
