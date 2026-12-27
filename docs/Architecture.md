@@ -4,6 +4,50 @@ DingooEmu separates content classification, package validation, device
 selection, and device execution. A filename extension is never used as a CPU
 or runtime switch by itself.
 
+## Crate Structure
+
+```
+crates/
+├── dingooemu-core/              # Platform-independent emulator engine (library)
+│   └── src/
+│       ├── lib.rs               # Crate root (module declarations)
+│       ├── emulator.rs          # Device-neutral lifecycle facade and dispatch
+│       ├── content.rs           # Content format and architecture detection
+│       ├── package.rs           # Shared CCDL package parser
+│       ├── common/              # Cross-device services and policies
+│       │   ├── audio.rs         # Shared PCM audio engine
+│       │   ├── video.rs         # Shared framebuffer conversion and dimensions
+│       │   ├── input.rs         # Shared logical input state
+│       │   ├── cheats.rs        # Shared cheat syntax and slot storage
+│       │   └── save_state.rs    # Shared versioned state codec
+│       ├── a320/
+│       │   ├── runtime.rs       # Dingoo A320 APP runtime
+│       │   ├── cpu.rs           # Cached-block MIPS32 interpreter
+│       │   ├── jit.rs           # Optional native translator for hot MIPS32 blocks
+│       │   ├── memory.rs        # A320 memory bus
+│       │   ├── cheats.rs        # A320 cheat validation and application
+│       │   └── runtime/sdk_hle/ # A320 SDK dispatch and implementations
+│       ├── a330/
+│       │   ├── runtime.rs       # Gemei A330 lifecycle and scheduler
+│       │   ├── cpu.rs           # ARM32/Thumb interpreter
+│       │   ├── jit.rs           # Optional native translator for hot ARM32 blocks
+│       │   ├── memory.rs        # A330 memory map and package loader
+│       │   ├── cheats.rs        # A330 cheat validation and application
+│       │   ├── firmware_archive.rs # Adjacent A330 firmware reader
+│       │   └── runtime/sdk_hle/ # A330 SDK dispatch by service responsibility
+│       └── error.rs             # Error types
+├── dingooemu/                   # Standalone binary (-> dingoo-emu)
+│   └── src/
+│       └── main.rs              # Window loop and CLI front-end
+└── dingooemu-libretro/          # libretro core (cdylib + EmulatorJS staticlib)
+    ├── dingooemu_libretro.info  # RetroArch core metadata
+    └── src/
+        ├── lib.rs               # cdylib crate root
+        ├── api.rs               # Exported libretro functions
+        ├── callbacks.rs         # Callback management
+        └── types.rs             # libretro type definitions
+```
+
 ## Content Loading and Runtime Selection
 
 ```text
@@ -43,9 +87,9 @@ ARM32/Thumb runtime after metadata validation.
 | `emulator.rs` | Device-neutral lifecycle and frontend facade |
 | `content.rs` | Content categories, target devices, and ABI profiles |
 | `package.rs` | Shared CCDL parsing and metadata validation |
-| `common/` | Device-independent audio, video conversion, logical input, cheat syntax, save-state codec, and execution policies |
+| `common/` | Device-independent audio, source-aware RGB565 and XRGB8888 guest framebuffer conversion, logical input, cheat syntax, save-state codec, and execution policies |
 | `a320/` | A320 MIPS CPU, memory map, JIT, runtime, cheat backend, and SDK HLE |
-| `a330/` | A330 ARM32/Thumb CPU, tiered JIT/interpreter runtime, memory map, cheat backend, firmware archive, and SDK HLE |
+| `a330/` | A330 ARM32/Thumb CPU with ARMv5TE fixed-point multiply, tiered JIT/interpreter runtime, memory map, cheat backend, firmware archive, and SDK HLE |
 | `dingooemu` / `dingooemu-libretro` | Standalone and libretro frontend integration |
 
 Dependencies point from the facade into one device runtime and from each
