@@ -63,7 +63,7 @@ fn encode_with_limits<T: Serialize>(
         );
     }
 
-    let payload = lz4_flex::compress(&decoded);
+    let payload = lz4_flex::block::compress(&decoded);
     if payload.len() > serialized_size - HEADER_SIZE {
         bail!(
             "save-state compressed payload is {} bytes; fixed capacity is {} bytes",
@@ -140,8 +140,8 @@ fn decode_with_limits<T: DeserializeOwned>(
         bail!("save-state checksum mismatch");
     }
 
-    let decoded =
-        lz4_flex::decompress(payload, decoded_len).context("failed to decompress save state")?;
+    let decoded = lz4_flex::block::decompress(payload, decoded_len)
+        .context("failed to decompress save state")?;
     codec()
         .with_limit(max_decoded_size as u64)
         .deserialize(&decoded)
