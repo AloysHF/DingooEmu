@@ -5,14 +5,14 @@ name: Nightly Build
 # latest from master without waiting for a tagged version.
 #
 # Triggers:
-#   - Cron at 21:00 UTC (05:00 Beijing) every day, skipped when the current
+#   - Cron at 18:00 UTC (02:00 Beijing) every day, skipped when the current
 #     master HEAD already has a successful push-triggered run within 24h.
 #   - Manual workflow_dispatch (always runs, as a fallback).
 #   - Every push to master (so the rolling release always reflects HEAD).
 
 on:
   schedule:
-    - cron: "0 21 * * *"
+    - cron: "0 18 * * *"
   workflow_dispatch:
   push:
     branches: [master]
@@ -75,12 +75,6 @@ jobs:
             target: i686-unknown-linux-gnu
             artifact: dingoo-emu-linux-i686
             libretro_only: true
-          - platform: macos-latest
-            target: x86_64-apple-darwin
-            artifact: dingoo-emu-macos-x86_64
-          - platform: macos-latest
-            target: aarch64-apple-darwin
-            artifact: dingoo-emu-macos-aarch64
           - platform: windows-latest
             target: x86_64-pc-windows-msvc
             artifact: dingoo-emu-windows-x86_64
@@ -151,7 +145,7 @@ jobs:
               break
             fi
           done
-          cp crates/dingooemu-libretro/dingooemu_libretro.info "$out/dingooemu_libretro.info"
+          cp crates/dingooemu-libretro/dingooemu_libretro.info "$out/"
           ls -la "$out"
 
       - name: Package libretro (Unix)
@@ -264,8 +258,8 @@ jobs:
           path: dingoo-emu-android-libretro.tar.gz
           retention-days: 7
 
-  build-ios:
-    name: Build (iOS)
+  build-macos:
+    name: Build (macOS + iOS)
     needs: precheck
     if: needs.precheck.outputs.should_run == 'true'
     runs-on: macos-latest
@@ -277,12 +271,60 @@ jobs:
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-apple-ios,x86_64-apple-ios,aarch64-apple-ios-sim
+          targets: x86_64-apple-darwin,aarch64-apple-darwin,aarch64-apple-ios,x86_64-apple-ios,aarch64-apple-ios-sim
 
       - name: Cache Rust artifacts
         uses: swatinem/rust-cache@v2
         with:
-          key: nightly-ios
+          key: nightly-macos
+
+      # macOS desktop (x86_64 + aarch64) shares this single runner with the
+      # iOS core: GitHub-hosted macOS jobs have a small per-account concurrency
+      # cap, so one run must not fan out three separate macOS jobs.
+      - name: Build standalone (x86_64-apple-darwin)
+        run: cargo build -p dingooemu --release --target x86_64-apple-darwin
+
+      - name: Build standalone (aarch64-apple-darwin)
+        run: cargo build -p dingooemu --release --target aarch64-apple-darwin
+
+      - name: Build libretro core (x86_64-apple-darwin)
+        run: cargo build -p dingooemu-libretro --release --target x86_64-apple-darwin
+
+      - name: Build libretro core (aarch64-apple-darwin)
+        run: cargo build -p dingooemu-libretro --release --target aarch64-apple-darwin
+
+      - name: Stage and package macOS artifacts
+        shell: bash
+        run: |
+          for pair in "x86_64-apple-darwin:dingoo-emu-macos-x86_64" "aarch64-apple-darwin:dingoo-emu-macos-aarch64"; do
+            target="${pair%%:*}"; artifact="${pair##*:}"
+            rel="target/$target/release"
+            out="libretro/$artifact"
+            mkdir -p "$out"
+            cp "$rel/libdingooemu.dylib" "$out/dingooemu_libretro.dylib"
+            cp crates/dingooemu-libretro/dingooemu_libretro.info "$out/"
+            tar -C libretro -czf "$artifact-libretro.tar.gz" "$artifact"
+            tar -C "$rel" -czf "$artifact.tar.gz" dingoo-emu
+          done
+          ls -la *.tar.gz
+
+      - name: Upload macOS artifact (x86_64)
+        uses: actions/upload-artifact@v7
+        with:
+          name: dingoo-emu-macos-x86_64
+          path: |
+            dingoo-emu-macos-x86_64.tar.gz
+            dingoo-emu-macos-x86_64-libretro.tar.gz
+          retention-days: 7
+
+      - name: Upload macOS artifact (aarch64)
+        uses: actions/upload-artifact@v7
+        with:
+          name: dingoo-emu-macos-aarch64
+          path: |
+            dingoo-emu-macos-aarch64.tar.gz
+            dingoo-emu-macos-aarch64-libretro.tar.gz
+          retention-days: 7
 
       - name: Build libretro core (arm64 device)
         run: cargo build -p dingooemu-libretro --release --target aarch64-apple-ios
@@ -817,7 +859,7 @@ jobs:
 
   release:
     name: Publish Nightly Release
-    needs: [precheck, build, build-android, build-ios, build-webos, build-armhf, build-switch2, build-switch1, build-vita, build-emulatorjs]
+    needs: [precheck, build, build-android, build-macos, build-webos, build-armhf, build-switch2, build-switch1, build-vita, build-emulatorjs]
     if: needs.precheck.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     steps:
