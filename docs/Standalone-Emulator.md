@@ -219,7 +219,8 @@ content uses a tiered ARM32/Thumb runtime that translates proven hot integer
 blocks and falls back to the interpreter for all other instructions. Both
 runtimes treat guest frame submission as a frontend frame boundary and
 coordinate task, input, video, and audio work through the same 60 Hz
-host-facing loop.
+host-facing loop, so guest timing stays at 60 Hz without requiring one
+host-side dispatch per hardware clock cycle.
 
 ## Screenshot Mode
 
