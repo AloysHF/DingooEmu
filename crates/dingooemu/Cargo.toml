@@ -11,6 +11,7 @@ path = "src/main.rs"
 
 [dependencies]
 dingooemu-core = { workspace = true, features = ["standalone", "jit"] }
+emu-shell.workspace = true
 clap.workspace = true
 minifb.workspace = true
 gilrs.workspace = true

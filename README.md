@@ -66,6 +66,11 @@ identifiers, limitations, and reproducible checks.
 Download the latest binary from the
 [Releases](https://github.com/AloysHF/DingooEmu/releases) page and run:
 
+Running `dingoo-emu` without any arguments opens a GUI launcher (pick a game
+file, or drag it in; preview and copy the equivalent command line, and add
+extra CLI arguments via a picker with completions and live validation).
+Passing any argument keeps the command-line behaviour below unchanged.
+
 ```bash
 dingoo-emu path/to/game.app
 # or: dingoo-emu path/to/game.c2m

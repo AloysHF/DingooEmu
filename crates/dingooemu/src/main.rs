@@ -1,6 +1,7 @@
 mod gamepad;
 mod gamepad_overlay;
 mod keyboard;
+mod launcher;
 mod scaler;
 
 use clap::{Parser, ValueEnum};
@@ -229,6 +230,16 @@ struct Args {
 }
 
 fn main() -> anyhow::Result<()> {
+    // Bare executable (for example a Windows double-click) opens the shared
+    // launcher instead of printing a CLI error into a console that vanishes.
+    // Any argument keeps the existing command-line behaviour unchanged.
+    if std::env::args_os().len() == 1 {
+        return launcher::run();
+    }
+    run_cli()
+}
+
+fn run_cli() -> anyhow::Result<()> {
     // Parse command line arguments
     let args = Args::parse();
 
