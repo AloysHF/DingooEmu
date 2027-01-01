@@ -24,6 +24,41 @@ sudo apt-get install -y libasound2-dev libx11-dev libxkbcommon-dev libudev-dev
 The binary is produced at `target/release/dingoo-emu` (`dingoo-emu.exe` on
 Windows).
 
+## GUI launcher
+
+Starting `dingoo-emu` with **no arguments** opens a launcher window instead of
+printing a CLI error. It lets you pick an `.app`, `.cc`, `.c2m`, `.c2s`, or
+`.c3s` game file and spawns the same executable with explicit CLI arguments.
+Dropping a file sets the game.
+
+DingooEmu does not need a firmware or system directory, so the launcher has no
+system-directory field.
+
+The launcher shows the equivalent command line (`dingoo-emu.exe …`) live as you
+edit the form, with a copy button for pasting into a terminal. An optional
+extra-arguments field appends additional CLI flags (for example `--fullscreen`)
+to both the preview and the launched process. The `添加参数` list is generated
+from the real `dingoo-emu` CLI definition, so every available option is listed
+with its Chinese description, value placeholder and default; clicking an entry
+inserts it. Typing `--` shows matching completions, and the field checks the
+input live: unknown options, missing values, duplicates and stray positional
+arguments are reported and block launching until fixed.
+
+Passing **any** argument — including `--help`, `--version`, a game path, or a
+headless flag — bypasses the launcher and keeps the command-line behaviour
+described below. The launcher remembers recent games in the platform config
+directory (`%APPDATA%\dingooemu` on Windows,
+`~/Library/Application Support/dingooemu` on macOS,
+`$XDG_CONFIG_HOME/dingooemu` or `~/.config/dingooemu` on Linux). Child output
+goes to `%TEMP%\dingooemu-last-launch.log` and its tail is shown if the
+emulator exits with an error. When started by double-click on Windows, the
+short-lived console window is hidden; a terminal you opened yourself stays
+open.
+
+The launcher UI lives in the shared [`emu-shell`](https://github.com/AloysHF/emu-shell)
+crate so future emulator projects can reuse the same shell instead of copying
+the window code.
+
 ## Loading Games
 
 The standalone emulator accepts Dingoo A320 and Gemei X760+ `.app` files,
